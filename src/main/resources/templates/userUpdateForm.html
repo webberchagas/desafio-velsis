@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Novo Usuário</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #dcdcdc;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            background: #fff;
+            padding: 40px;
+            width: 600px;
+            box-sizing: border-box;
+            text-align: center;
+        }
+
+        h2 {
+            margin-bottom: 30px;
+            font-size: 16px;
+            font-weight: normal;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            background: #d3d3d3;
+            font-size: 14px;
+        }
+
+        button {
+            margin-top: 30px;
+            padding: 20px 40px;
+            border: none;
+            background: #00ff00;
+            color: #000;
+            font-size: 14px;
+            cursor: pointer;
+            font-weight: normal;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>ALTERAR USUÁRIO</h2>
+    <form th:action="@{/users/ui}" th:object="${user}" method="post">
+        <div class="form-group">
+            <input type="text" th:field="*{name}" placeholder="NOME">
+        </div>
+        <div class="form-group">
+            <input type="date" placeholder="DATA DE ANIVERSARIO">
+        </div>
+        <div class="form-group">
+            <input type="text" placeholder="CPF">
+        </div>
+        <div class="form-group">
+            <input type="text" placeholder="ENDEREÇO">
+        </div>
+        <div class="form-group">
+            <input type="text" placeholder="NUMERO">
+        </div>
+        <div class="form-group">
+            <input type="text" placeholder="CIDADE">
+        </div>
+        <div class="form-group">
+            <input type="text" placeholder="ESTADO">
+        </div>
+        <div class="form-group">
+            <input type="text" placeholder="CEP">
+        </div>
+        <button type="submit">ADICIONAR</button>
+    </form>
+</div>
+</body>
+</html>

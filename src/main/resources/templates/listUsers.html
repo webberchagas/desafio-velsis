@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Usuários</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #dcdcdc;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            background: #fff;
+            padding: 30px;
+            width: 95%;
+            max-width: 1300px;
+            box-sizing: border-box;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 16px;
+            font-weight: normal;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 14px;
+        }
+
+        thead {
+            background-color: #d3d3d3;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #ccc;
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        a.action-link {
+            color: #007bff;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        a.action-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>LISTA DE USUÁRIOS</h2>
+    <table>
+        <thead>
+        <tr>
+            <th>NOME</th>
+            <th>DATA DE NASCIMENTO</th>
+            <th>CPF</th>
+            <th>ENDEREÇO</th>
+            <th>NUMERO</th>
+            <th>CIDADE</th>
+            <th>ESTADO</th>
+            <th>CEP</th>
+            <th>DATA DE CRIAÇÃO</th>
+            <th>DATA DE ATUALIZAÇÃO</th>
+            <th></th>
+        </tr>
+        </thead>
+        <tbody>
+            <tr th:each="user : ${users}">
+                <td th:text="${user.name()}"></td>
+                <td th:text="${user.birthDate()}">12/03/1990</td>
+                <td th:text="${user.document()}">123.456.789-00</td>
+                <td th:text="${user.addressLine()}">Rua das Flores</td>
+                <td th:text="${user.addressNumber()}">123</td>
+                <td th:text="${user.city()}">São Paulo</td>
+                <td th:text="${user.state()}">SP</td>
+                <td th:text="${user.zipCode()}">01001-000</td>
+                <td th:text="${user.createdAt()}">25/09/2025 10:15</td>
+                <td th:text="${user.updatedAt()}">25/09/2025 10:45</td>
+                <td >
+                    <a th:href="@{/users/ui/listar/{id}(id=${user.id})}">Alterar</a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a class="btn-adicionar" th:href="@{/users/ui/register}">CADASTRAR USUÁRIO</a>
+</div>
+</body>
+</html>
